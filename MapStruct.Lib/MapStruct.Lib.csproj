@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Version>0.0.1</Version>
+        <Title>MapStruct</Title>
+        <Description>Mapping library used to create implementations files for mapping between to classes purposes</Description>
+        <Copyright>MIT</Copyright>
+        <PackageProjectUrl>https://choosealicense.com/licenses/mit/</PackageProjectUrl>
+        <Authors>Ryszard Szewczyk</Authors>
+    </PropertyGroup>
+
+</Project>

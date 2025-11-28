@@ -1,0 +1,32 @@
+name: pull_request
+
+on: pull_request
+
+jobs:
+  test-package:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v3
+        
+      - name: Compile code
+        run: |
+          dotnet restore
+          dotnet build --no-restore
+        
+      - name: Prepare nuget packages
+        run: |
+          dotnet pack MapStruct.Lib -c Debug
+          dotnet pack MapStruct.Generator -c Debug
+        
+      - name: Test nuget packages
+        run: |
+          dotnet restore
+          dotnet build --no-restore
+          dotnet test --no-build --verbosity normal
+          
+      - name: Delete nuget packages
+        run: |
+          rm .\MapStruct.Generator\bin\Debug\MapStruct.Generator.0.0.1.nupkg
+          rm .\MapStruct.Lib\bin\Debug\MapStruct.Lib.0.0.1.nupkg
